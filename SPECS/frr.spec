@@ -8,8 +8,8 @@
 %bcond selinux 1
 
 Name:           frr
-Version:        10.4.4
-Release:        1%{?dist}
+Version:        10.6.1
+Release:        3%{?dist}
 Summary:        Routing daemon
 License:        GPL-2.0-or-later AND ISC AND LGPL-2.0-or-later AND BSD-2-Clause AND BSD-3-Clause AND (GPL-2.0-or-later  OR ISC) AND MIT
 URL:            http://www.frrouting.org
@@ -27,6 +27,7 @@ Patch0002:      0002-enable-openssl.patch
 Patch0003:      0003-disable-eigrp-crypto.patch
 Patch0004:      0004-fips-mode.patch
 Patch0005:      0005-remove-grpc-test.patch
+Patch0006:      0006-set-pythonnouser-env-var.patch
 
 BuildRequires:  autoconf
 BuildRequires:  automake
@@ -87,6 +88,15 @@ EIGRP and BFD.
 
 FRRouting is a fork of Quagga.
 
+%package headers
+Summary: Build headers for FRR
+BuildArch: noarch
+Requires: json-c-devel
+Requires: libyang-devel
+
+%description headers
+Build headers for FRR required to generate out of tree dplane plugins
+
 %if 0%{?with_selinux}
 %package selinux
 Summary:  Selinux policy for FRR
@@ -133,6 +143,7 @@ autoreconf -ivf
     --enable-static=no \
     --disable-ldpd \
     --disable-babeld \
+    --with-pkgconfigdir=%{_datadir}/pkgconfig \
     --with-moduledir=%{_libdir}/frr/modules \
     --with-yangmodelsdir=%{_datadir}/frr-yang/ \
     --with-crypto=openssl \
@@ -186,7 +197,6 @@ find %{buildroot} -type f -name "*.la" -delete -print
 
 #Upstream does not maintain a stable API, these headers from -devel subpackage are no longer needed
 rm %{buildroot}%{_libdir}/frr/*.so
-rm -r %{buildroot}%{_includedir}/frr/
 
 %pre
 %sysusers_create_compat %{SOURCE2}
@@ -268,6 +278,11 @@ rm tests/lib/*grpc*
 %{_tmpfilesdir}/%{name}.conf
 %{_sysusersdir}/%{name}.conf
 
+%files headers
+%dir %{_includedir}/frr/
+%{_includedir}/frr/*
+%{_datadir}/pkgconfig/frr.pc
+
 %if 0%{?with_selinux}
 %files selinux
 %{_datadir}/selinux/packages/%{selinuxtype}/%{name}.pp.*
@@ -276,8 +291,17 @@ rm tests/lib/*grpc*
 %endif
 
 %changelog
-* Wed May 20 2026 Michal Ruprich <mruprich@redhat.com> - 10.4.4-1
-- Resolves: RHEL-166035 - Bump FRR to 10.4.3 to fix EVPN problems
+* Fri Jul 31 2026 Michal Ruprich <mruprich@redhat.com> - 10.6.1-3
+- Resolves: RHEL-222516 - frr-headers missing from FRR-10.6.1
+
+* Mon Jul 13 2026 Michal Ruprich <mruprich@redhat.com> - 10.6.1-2
+- Resolves: RHEL-176257 - AVC when reading user's site-packages
+
+* Mon Jul 13 2026 Michal Ruprich <mruprich@redhat.com> - 10.6.1-1
+- Resolves: RHEL-194534 - Rebase frr to latest Upstream version
+
+* Tue May 19 2026 Michal Ruprich <mruprich@redhat.com> - 10.4.4-1
+- Resolves: RHEL-178134 - Bump FRR to 10.4.3 to fix EVPN problems
 
 * Fri Dec 19 2025 Michal Ruprich <mruprich@redhat.com> - 10.4.1-2
 - Resolves: RHEL-128146 - Files under /var are not properly created in image-mode

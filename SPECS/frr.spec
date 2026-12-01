@@ -7,7 +7,7 @@
 
 Name: frr
 Version: 8.5.3
-Release: 15%{?checkout}%{?dist}.1
+Release: 16%{?checkout}%{?dist}.1
 Summary: Routing daemon
 License: GPLv2+
 URL: http://www.frrouting.org
@@ -84,6 +84,8 @@ Patch0017: 0017-fix-CVE-2026-37457.patch
 Patch0018: 0018-ignored-int-after-flapping.patch
 Patch0019: 0019-set-pythonnouser-env-var.patch
 Patch0020: 0020-fix-CVE-2026-37460.patch
+# https://github.com/FRRouting/frr/commit/eaccfcdb
+Patch0021: 0021-fix-CVE-2026-119776.patch
 
 %description
 FRRouting is free software that manages TCP/IP based routing protocols. It takes
@@ -291,8 +293,13 @@ make check PYTHON=%{__python3}
 %endif
 
 %changelog
-* Fri Jul 10 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 8.5.3-15.1
-- Resolves: RHEL-193234 - input validation fixes for EVPN NLRI and ENCAP/VNC packet parsing
+* Fri Nov 27 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 8.5.3-16.1
+- Unauthorized routing adjacency establishment via missing OSPFv3 address validation (CVE-2026-119776)
+- Resolves: RHEL-301037
+
+* Tue Jul 21 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 8.5.3-16
+- Resolves: RHEL-193235 - CVE-2026-37460 frr: invalid EVPN/ENCAP packet
+  parsing in bgpd
 
 * Fri Jul 03 2026 Michal Ruprich <mruprich@redhat.com> - 8.5.3-15
 - Resolves: RHEL-176258 - AVC when reading user's site-packages

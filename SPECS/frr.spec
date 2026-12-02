@@ -7,7 +7,7 @@
 
 Name: frr
 Version: 7.5.1
-Release: 25%{?checkout}%{?dist}
+Release: 26%{?checkout}%{?dist}
 Summary: Routing daemon
 License: GPLv2+
 URL: http://www.frrouting.org
@@ -72,6 +72,8 @@ Patch0028: 0028-vtysh-in-namespaces.patch
 Patch0029: RHEL-174676.patch
 # https://github.com/FRRouting/frr/commit/7676cad65114aa23adde583d91d9d29e2debd045
 Patch0030: 0030-CVE-2026-37460.patch
+# https://github.com/FRRouting/frr/commit/eaccfcdb
+Patch0031: frr-0031-cve-2026-119776.patch
 
 %description
 FRRouting is free software that manages TCP/IP based routing protocols. It takes
@@ -292,6 +294,10 @@ make check PYTHON=%{__python3}
 %endif
 
 %changelog
+* Tue Nov 24 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 7.5.1-26
+- Unauthorized routing adjacency establishment via missing OSPFv3 address validation (CVE-2026-119776)
+- Resolves: RHEL-301022
+
 * Fri Jul 10 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 7.5.1-25
 - Fix EVPN and ENCAP/VNC packet parsing validation (CVE-2026-37460)
 - Resolves: RHEL-193233

@@ -9,7 +9,7 @@
 
 Name:           frr
 Version:        10.6.1
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Routing daemon
 License:        GPL-2.0-or-later AND ISC AND LGPL-2.0-or-later AND BSD-2-Clause AND BSD-3-Clause AND (GPL-2.0-or-later  OR ISC) AND MIT
 URL:            http://www.frrouting.org
@@ -28,6 +28,7 @@ Patch0003:      0003-disable-eigrp-crypto.patch
 Patch0004:      0004-fips-mode.patch
 Patch0005:      0005-remove-grpc-test.patch
 Patch0006:      0006-set-pythonnouser-env-var.patch
+Patch0007:      0007-fix-CVE-2026-119776.patch
 
 BuildRequires:  autoconf
 BuildRequires:  automake
@@ -291,6 +292,10 @@ rm tests/lib/*grpc*
 %endif
 
 %changelog
+* Tue Dec 01 2026 Michal Ruprich <mruprich@redhat.com> - 10.6.1-4
+- Unauthorized routing adjacency establishment via missing OSPFv3 address validation (CVE-2026-119776)
+- Resolves: RHEL-301023
+
 * Fri Jul 31 2026 Michal Ruprich <mruprich@redhat.com> - 10.6.1-3
 - Resolves: RHEL-222516 - frr-headers missing from FRR-10.6.1
 
